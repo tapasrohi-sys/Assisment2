@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeerostock - Premium Inventory Search</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="logo">
+                <h1 class="logo-text">ZEERO<span>STOCK</span></h1>
+            </div>
+            <p class="subtitle">Secure B2B Surplus Inventory Discovery</p>
+        </header>
+
+        <main>
+            <section class="filters-card">
+                <div class="filters-grid">
+                    <div class="filter-item search-main">
+                        <label for="search-input">Product Search</label>
+                        <div class="input-container">
+                            <input type="text" id="search-input" placeholder="Enter product name..." autocomplete="off">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                    </div>
+
+                    <div class="filter-item">
+                        <label for="category-select">Category</label>
+                        <select id="category-select">
+                            <option value="All">All Categories</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item">
+                        <label>Price Range</label>
+                        <div class="price-range-inputs">
+                            <input type="number" id="min-price" placeholder="Min" min="0">
+                            <span class="range-separator">to</span>
+                            <input type="number" id="max-price" placeholder="Max" min="0">
+                        </div>
+                        <div id="price-validation-error" class="validation-error hidden">
+                            Minimum price cannot exceed maximum price
+                        </div>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button id="reset-btn" class="secondary-btn">Reset Filters</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="results-layout">
+                <div class="results-toolbar">
+                    <h2 id="results-count">Scanning database...</h2>
+                    <div id="loading-indicator" class="loader-container hidden">
+                        <div class="spinner"></div>
+                        <span>Searching inventory...</span>
+                    </div>
+                </div>
+
+                <div id="results-container" class="results-wrapper">
+                    <!-- Dynamic Content -->
+                </div>
+
+                <!-- Feedback States -->
+                <div id="empty-state" class="feedback-card hidden">
+                    <div class="feedback-icon pulse">🔍</div>
+                    <h3>No Results Found</h3>
+                    <p>We couldn't find any inventory matching your search criteria. Try broadening your filters.</p>
+                </div>
+
+                <div id="error-state" class="feedback-card error-card hidden">
+                    <div class="feedback-icon">⚠️</div>
+                    <h3>Connection Error</h3>
+                    <p>Unable to fetch inventory. Please check your connection and try again.</p>
+                    <button onclick="location.reload()" class="retry-btn">Retry Connection</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="main-footer">
+            <p>&copy; 2026 Zeerostock B2B Systems. All Rights Reserved.</p>
+        </footer>
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
